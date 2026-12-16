@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Question Bank — SmartGrade AI{% endblock %}
+{% block breadcrumb %}Question Bank{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <h4 class="page-title mb-0">Question Bank</h4>
+  <a href="{{ url_for('lecturer.generate') }}" class="btn btn-primary">
+    <i class="bi bi-plus-lg me-1"></i>Generate More
+  </a>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+  <div class="card-body py-2">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small mb-1">Topic</label>
+        <select name="topic" class="form-select form-select-sm">
+          <option value="">All Topics</option>
+          {% for t in topics %}
+          <option value="{{ t }}" {% if t == topic_filter %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small mb-1">Type</label>
+        <select name="type" class="form-select form-select-sm">
+          <option value="">All Types</option>
+          <option value="short" {% if type_filter == 'short' %}selected{% endif %}>Short</option>
+          <option value="long" {% if type_filter == 'long' %}selected{% endif %}>Long</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-funnel me-1"></i>Filter
+        </button>
+        <a href="{{ url_for('lecturer.question_bank') }}" class="btn btn-sm btn-outline-secondary ms-1">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header bg-white d-flex align-items-center justify-content-between">
+    <span class="fw-semibold"><i class="bi bi-bank me-2 text-primary"></i>All Questions</span>
+    <span class="badge bg-primary rounded-pill">{{ questions|length }}</span>
+  </div>
+  <div class="card-body p-0">
+    {% if questions %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Topic</th>
+            <th>Subtopic</th>
+            <th>Type</th>
+            <th>Question</th>
+            <th>Reference Answer</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for q in questions %}
+          <tr>
+            <td class="text-muted small">{{ loop.index }}</td>
+            <td><span class="badge bg-primary-soft text-primary">{{ q.topic }}</span></td>
+            <td class="text-muted small">{{ q.subtopic }}</td>
+            <td>
+              <span class="badge {% if q.question_type == 'short' %}bg-success-soft text-success{% else %}bg-warning-soft text-warning{% endif %}">
+                {{ q.question_type|capitalize }}
+              </span>
+            </td>
+            <td style="max-width:260px">
+              <span class="text-truncate-2lines">{{ q.question }}</span>
+            </td>
+            <td style="max-width:220px">
+              <span class="text-muted small text-truncate-2lines">{{ q.reference_answer }}</span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                data-bs-target="#qModal{{ q.id }}">
+                <i class="bi bi-eye"></i>
+              </button>
+              <form method="POST" action="{{ url_for('lecturer.delete_question', qid=q.id) }}"
+                class="d-inline" onsubmit="return confirm('Delete this question?')">
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+      <p>No questions found. <a href="{{ url_for('lecturer.generate') }}">Generate some questions</a> to get started.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Detail Modals -->
+{% for q in questions %}
+<div class="modal fade" id="qModal{{ q.id }}" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold">Question Detail</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-3">
+          <div class="col-6"><span class="text-muted small">Topic</span><div class="fw-semibold">{{ q.topic }}</div></div>
+          <div class="col-3"><span class="text-muted small">Subtopic</span><div class="fw-semibold">{{ q.subtopic }}</div></div>
+          <div class="col-3"><span class="text-muted small">Type</span><div><span class="badge bg-secondary">{{ q.question_type|capitalize }}</span></div></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Question</label>
+          <div class="p-3 bg-light rounded border-start border-4 border-primary">{{ q.question }}</div>
+        </div>
+        <div>
+          <label class="form-label fw-semibold">Reference Answer</label>
+          <div class="p-3 bg-light rounded border-start border-4 border-success">{{ q.reference_answer }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% block title %}Results — SmartGrade AI{% endblock %}
+{% block breadcrumb %}Assessment Results{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+  <a href="{{ url_for('student.dashboard') }}" class="btn btn-sm btn-outline-secondary me-3">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+  <h4 class="page-title mb-0">Assessment Results</h4>
+</div>
+
+<!-- Score Summary -->
+<div class="row g-3 mb-4">
+  <div class="col-md-8">
+    <div class="card score-hero">
+      <div class="card-body p-4">
+        <div class="row align-items-center">
+          <div class="col-auto">
+            <div class="score-circle
+              {% if submission.percentage >= 70 %}score-pass
+              {% elif submission.percentage >= 50 %}score-avg
+              {% else %}score-fail{% endif %}">
+              {{ submission.percentage|int }}%
+            </div>
+          </div>
+          <div class="col">
+            <h5 class="fw-bold mb-1">{{ submission.assessment.name }}</h5>
+            <p class="text-muted mb-2">Submitted {{ submission.submitted_at.strftime('%d %B %Y, %H:%M') }}</p>
+            <div class="d-flex gap-3 text-muted small">
+              <span><i class="bi bi-award me-1"></i>
+                <strong>{{ submission.total_score }}</strong> / {{ submission.total_marks }} marks
+              </span>
+              <span>
+                {% if submission.percentage >= 70 %}
+                  <span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>Pass</span>
+                {% elif submission.percentage >= 50 %}
+                  <span class="text-warning fw-semibold"><i class="bi bi-dash-circle me-1"></i>Average</span>
+                {% else %}
+                  <span class="text-danger fw-semibold"><i class="bi bi-x-circle me-1"></i>Needs Improvement</span>
+                {% endif %}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="progress" style="height:10px;border-radius:5px">
+            <div class="progress-bar
+              {% if submission.percentage >= 70 %}bg-success
+              {% elif submission.percentage >= 50 %}bg-warning
+              {% else %}bg-danger{% endif %}"
+              style="width:{{ submission.percentage }}%;border-radius:5px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column justify-content-center">
+        <div class="text-center">
+          <div class="text-muted small mb-1">Questions Attempted</div>
+          <div class="fs-3 fw-bold text-primary">{{ submission.answers|length }}</div>
+        </div>
+        <hr />
+        <div class="text-center">
+          <div class="text-muted small mb-1">Average Per Question</div>
+          <div class="fs-5 fw-bold">
+            {% if submission.answers %}
+              {{ (submission.total_score / submission.answers|length)|round(1) }}
+            {% else %}0{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overall AI Feedback -->
+{% if strengths or weaknesses %}
+<div class="card mb-4">
+  <div class="card-header bg-white d-flex align-items-center gap-2">
+    <i class="bi bi-robot text-info fs-5"></i>
+    <span class="fw-semibold">Personalized Feedback</span>
+    <span class="badge bg-info bg-opacity-10 text-info ms-auto" style="font-weight:500;font-size:.75rem;">
+      AI Generated
+    </span>
+  </div>
+  <div class="card-body pb-2">
+    <div class="row g-3">
+
+      <!-- Strengths -->
+      <div class="col-md-6">
+        <div class="rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 p-3 h-100">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="rounded-circle bg-success d-flex align-items-center justify-content-center"
+                 style="width:32px;height:32px;min-width:32px;">
+              <i class="bi bi-check-lg text-white" style="font-size:.9rem;"></i>
+            </div>
+            <span class="fw-bold text-success">Strengths</span>
+          </div>
+          {% if strengths %}
+            <ul class="list-unstyled mb-0">
+              {% for point in strengths %}
+              <li class="d-flex gap-2 mb-2">
+                <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:.8rem;min-width:14px;"></i>
+                <span class="small">{{ point }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="text-muted small mb-0">No strengths identified.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Weaknesses -->
+      <div class="col-md-6">
+        <div class="rounded-3 border border-warning border-opacity-25 bg-warning bg-opacity-10 p-3 h-100">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center"
+                 style="width:32px;height:32px;min-width:32px;">
+              <i class="bi bi-exclamation-lg text-white" style="font-size:.9rem;"></i>
+            </div>
+            <span class="fw-bold text-warning">Weaknesses</span>
+          </div>
+          {% if weaknesses %}
+            <ul class="list-unstyled mb-0">
+              {% for point in weaknesses %}
+              <li class="d-flex gap-2 mb-2">
+                <i class="bi bi-exclamation-circle-fill text-warning mt-1" style="font-size:.8rem;min-width:14px;"></i>
+                <span class="small">{{ point }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="text-muted small mb-0">No weaknesses identified.</p>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Per-Question Breakdown -->
+<h5 class="fw-bold mb-3">Question Breakdown</h5>
+{% for ans in submission.answers %}
+{% set q = ans.assessment_question.question_ref %}
+{% set aq = ans.assessment_question %}
+<div class="card mb-4">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <span class="fw-bold">Question {{ loop.index }}</span>
+    <div class="d-flex align-items-center gap-2">
+      <div class="progress" style="width:80px;height:8px">
+        <div class="progress-bar
+          {% if ans.similarity_score >= 0.7 %}bg-success
+          {% elif ans.similarity_score >= 0.5 %}bg-warning
+          {% else %}bg-danger{% endif %}"
+          style="width:{{ (ans.similarity_score * 100)|round }}%"></div>
+      </div>
+      <span class="badge
+        {% if (ans.marks_awarded / aq.max_marks) >= 0.7 %}bg-success
+        {% elif (ans.marks_awarded / aq.max_marks) >= 0.5 %}bg-warning text-dark
+        {% else %}bg-danger{% endif %}">
+        {{ ans.marks_awarded }} / {{ aq.max_marks }}
+      </span>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <div class="small text-muted fw-semibold mb-1">QUESTION</div>
+      <div class="p-3 bg-light rounded fw-semibold">{{ q.question }}</div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <div class="small text-muted fw-semibold mb-1">YOUR ANSWER</div>
+        <div class="p-3 bg-light rounded border-start border-4 border-warning h-100">
+          {{ ans.student_answer or '(No answer provided)' }}
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="small text-muted fw-semibold mb-1">REFERENCE ANSWER</div>
+        <div class="p-3 bg-light rounded border-start border-4 border-success h-100">
+          {{ q.reference_answer }}
+        </div>
+      </div>
+    </div>
+
+    {% if ans.feedback %}
+    <div class="mt-2">
+      <div class="small text-muted fw-semibold mb-1">
+        <i class="bi bi-robot me-1"></i>AI FEEDBACK
+      </div>
+      <div class="feedback-box p-3 rounded">
+        {{ ans.feedback | replace('\n', '<br>') | safe }}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+
+<div class="text-center mt-4 mb-2">
+  <a href="{{ url_for('student.dashboard') }}" class="btn btn-primary px-5">
+    <i class="bi bi-house me-1"></i>Back to Dashboard
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% block title %}Create Assessment — SmartGrade AI{% endblock %}
+{% block breadcrumb %}Assessments / Create{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+  <a href="{{ url_for('lecturer.assessments') }}" class="btn btn-sm btn-outline-secondary me-3">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+  <h4 class="page-title mb-0">Create Assessment</h4>
+</div>
+
+<form method="POST" id="assessmentForm">
+  <div class="row g-4">
+
+    <!-- Left: Assessment info + Available Questions -->
+    <div class="col-lg-5">
+      <div class="card mb-4">
+        <div class="card-header bg-white fw-semibold">
+          <i class="bi bi-info-circle me-2 text-primary"></i>Assessment Details
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Assessment Name <span class="text-danger">*</span></label>
+            <input type="text" name="name" class="form-control" placeholder="e.g., Mid-Semester Exam" required />
+          </div>
+          <div class="mb-0">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea name="description" class="form-control" rows="3"
+              placeholder="Optional description for students..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-white d-flex align-items-center justify-content-between">
+          <span class="fw-semibold"><i class="bi bi-bank me-2 text-primary"></i>Question Bank</span>
+          <input type="text" id="qSearch" class="form-control form-control-sm w-50" placeholder="Search..." />
+        </div>
+        <div class="card-body p-0" style="max-height:420px;overflow-y:auto">
+          {% if questions %}
+          <div class="list-group list-group-flush" id="bankList">
+            {% for q in questions %}
+            <div class="list-group-item list-group-item-action bank-item" data-id="{{ q.id }}"
+              data-question="{{ q.question }}"
+              data-topic="{{ q.topic }}"
+              data-subtopic="{{ q.subtopic }}"
+              data-type="{{ q.question_type }}"
+              data-ref="{{ q.reference_answer }}">
+              <div class="d-flex align-items-start justify-content-between">
+                <div class="flex-grow-1 pe-2">
+                  <div class="small mb-1">
+                    <span class="badge bg-secondary me-1">{{ q.question_type }}</span>
+                    <span class="text-muted">{{ q.topic }} / {{ q.subtopic }}</span>
+                  </div>
+                  <div class="small">{{ q.question[:120] }}{% if q.question|length > 120 %}...{% endif %}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-success btn-add flex-shrink-0">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="text-center py-4 text-muted">
+            <i class="bi bi-inbox d-block mb-2"></i>
+            <small>Question bank is empty.<br />
+            <a href="{{ url_for('lecturer.generate') }}">Generate questions first.</a></small>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Selected Questions -->
+    <div class="col-lg-7">
+      <div class="card h-100">
+        <div class="card-header bg-white d-flex align-items-center justify-content-between">
+          <span class="fw-semibold"><i class="bi bi-clipboard-check me-2 text-success"></i>Selected Questions</span>
+          <span id="selectedCount" class="badge bg-success rounded-pill">0</span>
+        </div>
+        <div class="card-body p-0" id="selectedList" style="min-height:300px;max-height:520px;overflow-y:auto">
+          <div id="emptyMsg" class="text-center py-5 text-muted">
+            <i class="bi bi-arrow-left-circle fs-2 d-block mb-2"></i>
+            <small>Add questions from the question bank</small>
+          </div>
+        </div>
+        <div class="card-footer bg-white">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small text-muted">Total Marks: <strong id="totalMarks">0</strong></span>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-semibold">
+            <i class="bi bi-save me-1"></i>Save Assessment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let selectedQuestions = [];
+
+document.getElementById('qSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.bank-item').forEach(item => {
+    const text = (item.dataset.question + item.dataset.topic + item.dataset.subtopic).toLowerCase();
+    item.style.display = text.includes(q) ? '' : 'none';
+  });
+});
+
+document.querySelectorAll('.btn-add').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const item = this.closest('.bank-item');
+    const id = item.dataset.id;
+    if (selectedQuestions.find(q => q.id === id)) {
+      alert('This question is already added.');
+      return;
+    }
+    selectedQuestions.push({
+      id: id,
+      question: item.dataset.question,
+      topic: item.dataset.topic,
+      subtopic: item.dataset.subtopic,
+      type: item.dataset.type,
+      ref: item.dataset.ref
+    });
+    renderSelected();
+    this.classList.replace('btn-success', 'btn-secondary');
+    this.innerHTML = '<i class="bi bi-check-lg"></i>';
+    this.disabled = true;
+  });
+});
+
+function renderSelected() {
+  const list = document.getElementById('selectedList');
+  const emptyMsg = document.getElementById('emptyMsg');
+  document.getElementById('selectedCount').textContent = selectedQuestions.length;
+
+  if (selectedQuestions.length === 0) {
+    emptyMsg.classList.remove('d-none');
+    list.querySelectorAll('.selected-item').forEach(el => el.remove());
+    updateTotalMarks();
+    return;
+  }
+  emptyMsg.classList.add('d-none');
+  list.querySelectorAll('.selected-item').forEach(el => el.remove());
+
+  selectedQuestions.forEach((q, idx) => {
+    const div = document.createElement('div');
+    div.className = 'selected-item p-3 border-bottom';
+    div.innerHTML = `
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+          <span class="badge bg-secondary me-1">${q.type}</span>
+          <small class="text-muted">${q.topic} / ${q.subtopic}</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-danger btn-remove" data-id="${q.id}">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+      <div class="small mb-2">Q${idx + 1}: ${q.question.substring(0, 150)}${q.question.length > 150 ? '...' : ''}</div>
+      <div class="d-flex align-items-center gap-2">
+        <label class="small fw-semibold text-nowrap">Max Marks:</label>
+        <input type="hidden" name="question_ids[]" value="${q.id}" />
+        <input type="number" name="max_marks[]" class="form-control form-control-sm marks-input"
+          style="width:90px" value="10" min="1" max="100" data-id="${q.id}" />
+      </div>`;
+    list.appendChild(div);
+  });
+
+  document.querySelectorAll('.btn-remove').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.dataset.id;
+      selectedQuestions = selectedQuestions.filter(q => q.id !== id);
+      const bankItem = document.querySelector(`.bank-item[data-id="${id}"] .btn-add`);
+      if (bankItem) {
+        bankItem.classList.replace('btn-secondary', 'btn-success');
+        bankItem.innerHTML = '<i class="bi bi-plus-lg"></i>';
+        bankItem.disabled = false;
+      }
+      renderSelected();
+    });
+  });
+
+  document.querySelectorAll('.marks-input').forEach(inp => {
+    inp.addEventListener('input', updateTotalMarks);
+  });
+
+  updateTotalMarks();
+}
+
+function updateTotalMarks() {
+  let total = 0;
+  document.querySelectorAll('.marks-input').forEach(inp => {
+    total += parseFloat(inp.value) || 0;
+  });
+  document.getElementById('totalMarks').textContent = total;
+}
+
+document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+  if (selectedQuestions.length === 0) {
+    e.preventDefault();
+    alert('Please add at least one question to the assessment.');
+  }
+});
+</script>
+{% endblock %}

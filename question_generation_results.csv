@@ -1,0 +1,86 @@
+reference_question,generated_question
+Name the basic processing units in a neural network.,Describe the structure of an artificial neural network.
+State a key feature that distinguishes expert systems from ordinary software.,Describe how an expert system works.
+Explain why the Turing Test is considered a practical and objective measure of intelligence.,Discuss the advantages and disadvantages of using the Turing Test.
+State a limitation of frame-based knowledge representation.,Describe the disadvantages of frames in knowledge representation.
+Analyse how the operator is used within the hill climbing algorithm.,Define the hill climbing algorithm.
+Analyse how BFS ensures systematic exploration of a search space.,Describe the structure of Breadth-First Search.
+Name one blind search algorithm.,Describe how blind search algorithms perform a methodical exhaustive search.
+Evaluate the suitability of frames for representing complex objects.,Describe the structure of a frame.
+"What does ""programming by example"" mean?",Describe how machine learning is used in artificial intelligence.
+How does the Turing Test define and measure intelligence without relying on internal processes?,Discuss the advantages and disadvantages of using the Turing Test.
+Discuss the characteristics of knowledge representation.,Define heuristic knowledge.
+What do procedural rules provide?,State the two types of knowledge rules.
+What is the role of mutation in evolution?,Describe the role of mutation in natural evolution.
+State the reason decision trees are considered user-friendly.,Describe the role of a decision tree in knowledge representation.
+Explain the origin of the design of artificial neural networks.,Describe the structure of an artificial neural network.
+Discuss the concept and importance of machine learning.,Define machine learning.
+Define heuristic knowledge.,Describe the structure of knowledge representation in a knowledge representation scheme.
+State the classification of knowledge in AI.,Describe the role of noise in knowledge representation.
+Explain the main idea behind the Turing Test.,Describe what Turing suggested in the Turing Test.
+Critically assess the use of expert systems in real-world domains.,Discuss the advantages and disadvantages of expert systems.
+Describe what makes A* different from other heuristic search algorithms.,Describe the function f(n) represents in A*.
+Discuss the concept of genetic algorithms and evolutionary computation.,Describe the process of natural evolution on a computer.
+Elaborate on how production rules model expert decision-making.,Describe how production rules represent knowledge.
+Analyse how heuristic search balances efficiency and optimality.,State the three types of heuristic search.
+Describe what the crossover operator does in genetic algorithms.,Describe how a chromosome is represented in genetic algorithms.
+Explain what Artificial Intelligence is.,Describe the function of AI in a computer system.
+How does AI function and what tasks can it accomplish?,Describe the function of AI in a computer system.
+Discuss the concept and purpose of expert systems.,Describe how an expert system works.
+Analyse how machine learning is used across different industries.,Define spotting in machine learning.
+Discuss the key processes involved in natural evolution.,Describe the role of mutation in natural evolution.
+Discuss the types of problems where backward chaining performs well.,Discuss the advantages and disadvantages of backward chaining.
+Explain how hill climbing works.,Define hill climbing.
+List the types of Knowledge Representation schemes.,Describe the role of KR in a knowledge representation scheme.
+Explain Alan Turing's role in the early development of AI.,Describe what Turing suggested in the Turing Test.
+Explain how genetic algorithms evolve solutions over generations.,Describe how a chromosome is represented in genetic algorithms.
+What is forward chaining?,State the purpose of forward chaining.
+Name two ways expert systems improve upon human experts.,State the disadvantages of expert systems.
+Describe the step-by-step process of hill climbing.,Define hill climbing.
+Outline and describe the abilities that make AI systems intelligent.,Describe the function of AI in a computer system.
+Explain how Best-First Search selects the next node.,Describe the purpose of Best-First Search.
+Identify one weakness in intelligent agent-based systems.,Describe the role of an agent in the development of leading-edge computing applications.
+Describe the four types of knowledge representation schemes and give examples of each.,Describe the role of KR in the development of knowledge representation.
+Name one benefit of expert systems in terms of safety.,State the disadvantages of expert systems.
+Describe the structure of a rooted graph and its node relationships.,State the role of a node in a graph.
+Who stated that appearance is irrelevant to intelligence?,Describe the process of natural evolution on a computer.
+Elaborate on the classification of knowledge in artificial intelligence.,Define meta-knowledge.
+What type of questions does the Turing Test avoid?,Identify the key features of the Turing Test.
+How is knowledge different from information?,Describe the role of noise in knowledge representation.
+Explain the purpose of a heuristic function.,What is heuristic search?
+Describe what types of questions are excluded from the Turing Test.,Identify the key features of the Turing Test.
+Discuss the concept of state space representation in problem solving.,State the role of a state space in a state space.
+What is Breadth-First Search (BFS)?,Describe the structure of Breadth-First Search.
+Discuss the components of an expert system and their roles.,Define working memory in an expert system.
+Describe what structural knowledge represents.,Describe the structure of knowledge representation in a knowledge representation scheme.
+Describe the processing architecture of a neural network.,Describe the structure of an artificial neural network.
+Explain the three characteristics of a flexible intelligent agent.,Describe what social means for an intelligent agent.
+Name one scientist associated with the theory of evolution.,Describe the role of mutation in natural evolution.
+Contrast the roles of knowledge rules and procedural rules.,State the two types of production rules.
+Define a production rule in knowledge representation.,Describe how production rules represent knowledge.
+Give one advantage of machine learning over direct programming.,Describe the role of interpretability in machine learning.
+Identify the scientist who developed genetic algorithms.,Describe how a chromosome is represented in genetic algorithms.
+What does an agent control besides its actions?,What does autonomy mean in an agent?
+State a notable characteristic of the Turing Test.,Identify the key features of the Turing Test.
+What do knowledge rules describe?,State the two types of knowledge rules.
+Describe what it means for an intelligent agent to be proactive.,Describe what social means for an intelligent agent.
+State the goal of a classification task.,Describe the role of regression in machine learning.
+State the purpose an AI agent is designed to fulfil.,What does autonomy mean in an agent?
+Name one task machine learning can perform.,Describe how machine learning is used in artificial intelligence.
+State the starting point of backward chaining.,State the purpose of forward chaining.
+State the defining characteristic of tacit knowledge.,Describe the role of noise in knowledge representation.
+Identify another heuristic search strategy.,What is heuristic search?
+Give an example of a heuristic search method.,What is heuristic search?
+Explain how BFS works.,Describe the structure of Breadth-First Search.
+How does the AI literature define an agent and its autonomy?,Describe the role of an agent in an environment.
+Describe the node selection process in A*.,State the heuristic function of A*.
+Discuss the role of natural selection in driving evolution.,Describe the role of mutation in natural evolution.
+Explain the basis on which Best-First Search prioritises nodes.,Describe the purpose of Best-First Search.
+Describe the role of a node in a search problem.,State the role of a node in a graph.
+List one limitation of intelligent agent systems.,Describe the role of an agent in the development of leading-edge computing applications.
+Describe how machine learning enables AI systems to handle complex tasks.,Define machine learning.
+What is the purpose of pattern matching?,Describe how pattern matching is used in production rules.
+Evaluate the effectiveness of backward chaining as a problem-solving strategy.,Discuss the advantages and disadvantages of backward chaining.
+Explain what production rules are designed to replicate in AI.,Describe how production rules represent knowledge.
+Discuss the working principles of genetic algorithms.,Describe how a chromosome is represented in genetic algorithms.
+State the purpose of a leaf node in a decision tree.,Describe the role of a decision tree in knowledge representation.

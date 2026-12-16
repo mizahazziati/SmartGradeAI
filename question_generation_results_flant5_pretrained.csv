@@ -1,0 +1,86 @@
+reference_question,generated_question
+Name the basic processing units in a neural network.,What is the main function of the neural network?
+State a key feature that distinguishes expert systems from ordinary software.,What is an expert system?
+Explain why the Turing Test is considered a practical and objective measure of intelligence.,What is the most important feature of Turing’s test?
+State a limitation of frame-based knowledge representation.,What are some advantages in knowledge representation?
+Analyse how the operator is used within the hill climbing algorithm.,What is the process of evaluating the initial state of the hill climbing algorithm?
+Analyse how BFS ensures systematic exploration of a search space.,What is the main function of BFS?
+Name one blind search algorithm.,What is a methodical exhaustive search?
+Evaluate the suitability of frames for representing complex objects.,What type of schema is used in AI applications?
+"What does ""programming by example"" mean?",What is the study of machine learning?
+How does the Turing Test define and measure intelligence without relying on internal processes?,What is the most important feature of Turing’s test?
+Discuss the characteristics of knowledge representation.,How does knowledge representation work?
+What do procedural rules provide?,What type of rule is used to state all the facts and relationships about the problem?
+What is the role of mutation in evolution?,What is a quantitative measure of quality that is optimized over generations?
+State the reason decision trees are considered user-friendly.,What is a decision tree?
+Explain the origin of the design of artificial neural networks.,What is a characteristic of neural networks?
+Discuss the concept and importance of machine learning.,What is the study of machine learning?
+Define heuristic knowledge.,What type of knowledge can be stored in a program?
+State the classification of knowledge in AI.,"What is a pyramid consisting of noise, data, information, knowledge, and meta-knowledge?"
+Explain the main idea behind the Turing Test.,What is the name of the first paper on machine intelligence?
+Critically assess the use of expert systems in real-world domains.,What are the advantages of expert systems?
+Describe what makes A* different from other heuristic search algorithms.,What is a heuristic search algorithm?
+Discuss the concept of genetic algorithms and evolutionary computation.,What are genetic algorithms?
+Elaborate on how production rules model expert decision-making.,What is the basis for production rule?
+Analyse how heuristic search balances efficiency and optimality.,What is heuristic search?
+Describe what the crossover operator does in genetic algorithms.,What is a chromosome?
+Explain what Artificial Intelligence is.,What is AI?
+How does AI function and what tasks can it accomplish?,What is AI?
+Discuss the concept and purpose of expert systems.,What is an expert system?
+Analyse how machine learning is used across different industries.,What is a machine learning problem?
+Discuss the key processes involved in natural evolution.,What is a quantitative measure of quality that is optimized over generations?
+Discuss the types of problems where backward chaining performs well.,What are the advantages of backward chaining?
+Explain how hill climbing works.,What is a heuristic search algorithm?
+List the types of Knowledge Representation schemes.,What is the most important property of knowledge representation?
+Explain Alan Turing's role in the early development of AI.,What is the name of the first paper on machine intelligence?
+Explain how genetic algorithms evolve solutions over generations.,What is a chromosome?
+What is forward chaining?,What is a backward chaining strategy?
+Name two ways expert systems improve upon human experts.,What are some of the disadvantages of expert systems?
+Describe the step-by-step process of hill climbing.,What is a heuristic search algorithm?
+Outline and describe the abilities that make AI systems intelligent.,What is AI?
+Explain how Best-First Search selects the next node.,What is the best first search algorithm?
+Identify one weakness in intelligent agent-based systems.,What is the most important role of agent technology in the development of leading-edge computing applications?
+Describe the four types of knowledge representation schemes and give examples of each.,What is the main function of knowledge representation?
+Name one benefit of expert systems in terms of safety.,What are some of the disadvantages of expert systems?
+Describe the structure of a rooted graph and its node relationships.,What is the root of a tree?
+Who stated that appearance is irrelevant to intelligence?,What is an example of evolutionary computation?
+Elaborate on the classification of knowledge in artificial intelligence.,What is a pyramid consisting of?
+What type of questions does the Turing Test avoid?,What is the most important feature of Turing’s test?
+How is knowledge different from information?,"What is a pyramid consisting of noise, data, information, knowledge, and meta-knowledge?"
+Explain the purpose of a heuristic function.,What is heuristic search?
+Describe what types of questions are excluded from the Turing Test.,What is the most important feature of Turing’s test?
+Discuss the concept of state space representation in problem solving.,What is a solution path?
+What is Breadth-First Search (BFS)?,What is the main function of BFS?
+Discuss the components of an expert system and their roles.,What are the key components of an expert system?
+Describe what structural knowledge represents.,What type of knowledge can be stored in a program?
+Describe the processing architecture of a neural network.,What is a characteristic of neural networks?
+Explain the three characteristics of a flexible intelligent agent.,What is an AI?
+Name one scientist associated with the theory of evolution.,What is a quantitative measure of quality that is optimized over generations?
+Contrast the roles of knowledge rules and procedural rules.,What is the definition of knowledge?
+Define a production rule in knowledge representation.,What is the basis of production rule?
+Give one advantage of machine learning over direct programming.,What is the primary goal of machine learning research?
+Identify the scientist who developed genetic algorithms.,What is a chromosome?
+What does an agent control besides its actions?,What is the name of the computer system that is capable of autonomous action?
+State a notable characteristic of the Turing Test.,What is the most important feature of Turing’s test?
+What do knowledge rules describe?,What type of rule is used to state all the facts and relationships about the problem?
+Describe what it means for an intelligent agent to be proactive.,What is the best way for agents to respond to their environment?
+State the goal of a classification task.,What is a classification problem?
+State the purpose an AI agent is designed to fulfil.,What is the name of the computer system that is capable of autonomous action?
+Name one task machine learning can perform.,What is the study of machine learning?
+State the starting point of backward chaining.,What is a backward chaining strategy?
+State the defining characteristic of tacit knowledge.,"What is a pyramid consisting of noise, data, information, knowledge, and meta-knowledge?"
+Identify another heuristic search strategy.,What is heuristic search?
+Give an example of a heuristic search method.,What is heuristic search?
+Explain how BFS works.,What is the main function of BFS?
+How does the AI literature define an agent and its autonomy?,What is the name of the computer system that is capable of autonomous action?
+Describe the node selection process in A*.,What is a heuristic search algorithm?
+Discuss the role of natural selection in driving evolution.,What is a quantitative measure of quality that is optimized over generations?
+Explain the basis on which Best-First Search prioritises nodes.,What is the best first search algorithm?
+Describe the role of a node in a search problem.,What are two types of graphs?
+List one limitation of intelligent agent systems.,What is the most important role of agent technology in the development of leading-edge computing applications?
+Describe how machine learning enables AI systems to handle complex tasks.,What is the study of machine learning?
+What is the purpose of pattern matching?,What does pattern matching involve?
+Evaluate the effectiveness of backward chaining as a problem-solving strategy.,What are the advantages of backward chaining?
+Explain what production rules are designed to replicate in AI.,What is the basis of production rule?
+Discuss the working principles of genetic algorithms.,What is a chromosome?
+State the purpose of a leaf node in a decision tree.,What is a decision tree?

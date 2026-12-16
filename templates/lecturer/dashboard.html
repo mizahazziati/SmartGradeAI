@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — SmartGrade AI{% endblock %}
+{% block breadcrumb %}Lecturer Dashboard{% endblock %}
+
+{% block content %}
+<h4 class="page-title mb-1">Welcome, {{ session.user_username }}</h4>
+<p class="text-muted mb-4">Here's an overview of your assessments and student activity.</p>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="stat-icon bg-primary-soft text-primary">
+          <i class="bi bi-clipboard-check fs-4"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ total_assessments }}</div>
+          <div class="stat-label">Total Assessments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="stat-icon bg-success-soft text-success">
+          <i class="bi bi-question-circle fs-4"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ total_questions }}</div>
+          <div class="stat-label">Questions in Bank</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="stat-icon bg-warning-soft text-warning">
+          <i class="bi bi-people fs-4"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ total_students }}</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="stat-icon bg-info-soft text-info">
+          <i class="bi bi-graph-up fs-4"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ avg_performance }}%</div>
+          <div class="stat-label">Avg Performance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <a href="{{ url_for('lecturer.generate') }}" class="card action-card text-decoration-none h-100">
+      <div class="card-body text-center py-4">
+        <i class="bi bi-magic fs-1 text-primary mb-2 d-block"></i>
+        <h6 class="fw-bold">Generate Questions</h6>
+        <p class="text-muted small mb-0">Use AI to create exam questions from lecture content</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('lecturer.create_assessment') }}" class="card action-card text-decoration-none h-100">
+      <div class="card-body text-center py-4">
+        <i class="bi bi-plus-circle fs-1 text-success mb-2 d-block"></i>
+        <h6 class="fw-bold">Create Assessment</h6>
+        <p class="text-muted small mb-0">Build a new assessment from the question bank</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('lecturer.student_performance') }}" class="card action-card text-decoration-none h-100">
+      <div class="card-body text-center py-4">
+        <i class="bi bi-bar-chart-line fs-1 text-warning mb-2 d-block"></i>
+        <h6 class="fw-bold">View Performance</h6>
+        <p class="text-muted small mb-0">Review student scores and AI-generated feedback</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Recent Submissions -->
+<div class="card">
+  <div class="card-header bg-white fw-semibold">
+    <i class="bi bi-clock-history me-2 text-muted"></i>Recent Submissions
+  </div>
+  <div class="card-body p-0">
+    {% if recent_submissions %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Student</th>
+            <th>Assessment</th>
+            <th>Score</th>
+            <th>Percentage</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sub in recent_submissions %}
+          <tr>
+            <td>{{ sub.student.name }}</td>
+            <td>{{ sub.assessment.name }}</td>
+            <td>{{ sub.total_score }} / {{ sub.total_marks }}</td>
+            <td>
+              <span class="badge {% if sub.percentage >= 70 %}bg-success{% elif sub.percentage >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                {{ sub.percentage }}%
+              </span>
+            </td>
+            <td class="text-muted small">{{ sub.submitted_at.strftime('%d %b %Y, %H:%M') }}</td>
+            <td>
+              <a href="{{ url_for('lecturer.performance_detail', sid=sub.id) }}" class="btn btn-sm btn-outline-primary">
+                View
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-inbox fs-1 d-block mb-2"></i>No submissions yet.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

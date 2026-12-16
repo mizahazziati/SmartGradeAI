@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Performance Detail — SmartGrade AI{% endblock %}
+{% block breadcrumb %}Student Performance / Detail{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+  <a href="{{ url_for('lecturer.student_performance') }}" class="btn btn-sm btn-outline-secondary me-3">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+  <h4 class="page-title mb-0">Submission Detail</h4>
+</div>
+
+<!-- Summary Header -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small mb-1">Student</div>
+        <div class="fw-bold fs-6">{{ submission.student.name }}</div>
+        <div class="text-muted small">{{ submission.student.email }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small mb-1">Assessment</div>
+        <div class="fw-bold fs-6">{{ submission.assessment.name }}</div>
+        <div class="text-muted small">{{ submission.submitted_at.strftime('%d %B %Y, %H:%M') }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body text-center">
+        <div class="text-muted small mb-1">Final Score</div>
+        <div class="display-6 fw-bold
+          {% if submission.percentage >= 70 %}text-success
+          {% elif submission.percentage >= 50 %}text-warning
+          {% else %}text-danger{% endif %}">
+          {{ submission.percentage }}%
+        </div>
+        <div class="text-muted small">{{ submission.total_score }} / {{ submission.total_marks }} marks</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Per-Question Results -->
+<div class="card mb-4">
+  <div class="card-header bg-white fw-semibold">
+    <i class="bi bi-list-ol me-2 text-primary"></i>Question-by-Question Results
+  </div>
+  <div class="card-body p-0">
+    {% for ans in submission.answers %}
+    {% set q = ans.assessment_question.question_ref %}
+    {% set aq = ans.assessment_question %}
+    <div class="p-4 {% if not loop.last %}border-bottom{% endif %}">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Question {{ loop.index }}</h6>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-secondary">{{ q.question_type|capitalize }}</span>
+          <span class="badge
+            {% if (ans.marks_awarded / aq.max_marks) >= 0.7 %}bg-success
+            {% elif (ans.marks_awarded / aq.max_marks) >= 0.5 %}bg-warning text-dark
+            {% else %}bg-danger{% endif %}">
+            {{ ans.marks_awarded }} / {{ aq.max_marks }}
+          </span>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <div class="small text-muted fw-semibold mb-1">QUESTION</div>
+        <div class="p-3 bg-light rounded">{{ q.question }}</div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="small text-muted fw-semibold mb-1">STUDENT ANSWER</div>
+          <div class="p-3 bg-light rounded border-start border-4 border-warning h-100">
+            {{ ans.student_answer or '(No answer)' }}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="small text-muted fw-semibold mb-1">REFERENCE ANSWER</div>
+          <div class="p-3 bg-light rounded border-start border-4 border-success h-100">
+            {{ q.reference_answer }}
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-2">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <small class="text-muted fw-semibold">SEMANTIC SIMILARITY</small>
+          <span class="badge bg-light text-dark border">{{ (ans.similarity_score * 100)|round(1) }}%</span>
+        </div>
+        <div class="progress" style="height:6px">
+          <div class="progress-bar
+            {% if ans.similarity_score >= 0.7 %}bg-success
+            {% elif ans.similarity_score >= 0.5 %}bg-warning
+            {% else %}bg-danger{% endif %}"
+            style="width: {{ (ans.similarity_score * 100)|round(1) }}%;">
+          </div>
+        </div>
+
+      {% if ans.feedback %}
+      <div class="mt-3">
+        <div class="small text-muted fw-semibold mb-1">AI FEEDBACK</div>
+        <div class="p-3 rounded feedback-box">
+          {{ ans.feedback | replace('\n', '<br>') | safe }}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Overall Feedback -->
+{% if submission.overall_feedback %}
+<div class="card">
+  <div class="card-header bg-white fw-semibold">
+    <i class="bi bi-chat-square-text me-2 text-info"></i>Overall Feedback
+  </div>
+  <div class="card-body">
+    <div class="overall-feedback">
+      {{ submission.overall_feedback | replace('\n', '<br>') | safe }}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

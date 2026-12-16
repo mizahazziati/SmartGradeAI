@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}{{ assessment.name }} — SmartGrade AI{% endblock %}
+{% block breadcrumb %}Assessment{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+  <a href="{{ url_for('student.dashboard') }}" class="btn btn-sm btn-outline-secondary me-3">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+  <div>
+    <h4 class="page-title mb-0">{{ assessment.name }}</h4>
+    {% if assessment.description %}
+    <p class="text-muted small mb-0">{{ assessment.description }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-auto">
+    <div class="stat-mini"><i class="bi bi-question-circle me-1 text-primary"></i>
+      <strong>{{ assessment.questions|length }}</strong> questions
+    </div>
+  </div>
+  <div class="col-auto">
+    <div class="stat-mini"><i class="bi bi-award me-1 text-warning"></i>
+      <strong>{{ assessment.questions | sum(attribute='max_marks') }}</strong> total marks
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info d-flex align-items-center gap-2 mb-4">
+  <i class="bi bi-info-circle-fill fs-5"></i>
+  <span>Answer all questions below. Focus on conceptual understanding. Submit when done — you cannot re-submit.</span>
+</div>
+
+<form method="POST" action="{{ url_for('student.submit_assessment', aid=assessment.id) }}"
+      id="assessmentForm">
+  {% for aq in assessment.questions %}
+  {% set q = aq.question_ref %}
+  <div class="card mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <span class="fw-bold">Question {{ loop.index }}</span>
+      <span class="badge bg-warning text-dark">
+        <i class="bi bi-award me-1"></i>{{ aq.max_marks }} marks
+      </span>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <div class="p-3 bg-light rounded border-start border-4 border-primary fw-semibold">
+          {{ q.question }}
+        </div>
+      </div>
+      <div>
+        <label class="form-label text-muted small fw-semibold">YOUR ANSWER</label>
+        <textarea name="answer_{{ aq.id }}" class="form-control answer-field"
+          rows="{% if q.question_type == 'long' %}6{% else %}4{% endif %}"
+          placeholder="Write your answer here..."></textarea>
+        <div class="d-flex justify-content-end mt-1">
+          <small class="text-muted word-count" data-field="answer_{{ aq.id }}">0 words</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="card mt-2">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div class="text-muted small">
+        <i class="bi bi-exclamation-triangle me-1 text-warning"></i>
+        Once submitted, you cannot make changes.
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn">
+        <i class="bi bi-send me-1"></i>Submit Assessment
+      </button>
+    </div>
+  </div>
+</form>
+
+<!-- Loading overlay -->
+<div id="loadingOverlay" class="d-none">
+  <div class="loading-overlay-bg"></div>
+  <div class="loading-overlay-content">
+    <div class="spinner-border text-primary mb-3" style="width:3rem;height:3rem" role="status"></div>
+    <h5 class="fw-bold">Processing Your Submission</h5>
+    <p class="text-muted mb-0">AI is marking your answers and generating feedback...</p>
+    <p class="text-muted small">This may take up to a minute. Please wait.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.answer-field').forEach(field => {
+  field.addEventListener('input', function() {
+    const words = this.value.trim().split(/\s+/).filter(w => w).length;
+    const counter = document.querySelector(`.word-count[data-field="${this.name}"]`);
+    if (counter) counter.textContent = `${words} word${words !== 1 ? 's' : ''}`;
+  });
+});
+
+document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+  const unanswered = [];
+  document.querySelectorAll('.answer-field').forEach((field, i) => {
+    if (!field.value.trim()) unanswered.push(i + 1);
+  });
+  if (unanswered.length > 0) {
+    if (!confirm(`Question${unanswered.length > 1 ? 's' : ''} ${unanswered.join(', ')} ${unanswered.length > 1 ? 'are' : 'is'} unanswered. Submit anyway?`)) {
+      e.preventDefault();
+      return;
+    }
+  }
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('loadingOverlay').classList.remove('d-none');
+});
+</script>
+{% endblock %}
